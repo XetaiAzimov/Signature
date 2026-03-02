@@ -1,0 +1,243 @@
+/* 1. FONTLAR VƏ DƏYİŞƏNLƏR */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;500&display=swap');
+
+:root { 
+    --gold: #d4af37; 
+    --black: #0a0a0a; 
+    --white: #ffffff; 
+    --grey: #f4f4f4; 
+}
+
+/* 2. RESET VƏ ÜMUMİ AYARLAR */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    background-color: var(--white); 
+    font-family: 'Poppins', sans-serif; 
+    overflow: hidden; 
+}
+
+/* 3. SCROLL SİSTEMİ (SNAP SCROLL) */
+.scroll-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: start;
+    position: relative;
+    text-align: center;
+}
+
+/* 4. NAVİQASİYA (MENU) */
+nav { 
+    position: absolute; 
+    top: 40px; 
+    width: 80%; 
+    display: flex; 
+    justify-content: space-between; 
+    z-index: 100; 
+    font-family: 'Playfair Display'; 
+    letter-spacing: 2px; 
+}
+
+/* 5. HERO SECTION */
+.hero h1 { font-family: 'Playfair Display'; font-size: 8vw; line-height: 0.9; }
+.hero h1 span { color: var(--gold); font-style: italic; }
+.hero-watch { 
+    width: 400px; 
+    filter: drop-shadow(0 30px 50px rgba(0,0,0,0.2)); 
+    animation: float 6s ease-in-out infinite; 
+}
+
+/* 6. STORY SECTION */
+.story { background: var(--grey); }
+.subtitle { color: var(--gold); letter-spacing: 5px; font-size: 0.9rem; display: block; margin-bottom: 20px;}
+.story h2 { font-family: 'Playfair Display'; font-size: 4vw; }
+.story p { max-width: 600px; margin: 20px auto; color: #666; line-height: 1.6; }
+
+/* 7. CLOCK GALLERY (SLAYDER) */
+.clock-gallery { padding: 0 !important; overflow: hidden; background: var(--black); }
+
+.gallery-slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0; visibility: hidden;
+    transition: all 1s cubic-bezier(0.7, 0, 0.3, 1);
+    display: flex; justify-content: center; align-items: center;
+}
+
+.gallery-slide.active { opacity: 1; visibility: visible; }
+
+.bg-clock {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    filter: blur(15px) brightness(0.3);
+    transform: scale(1.1);
+    transition: transform 2s ease;
+}
+
+.gallery-slide.active .bg-clock { transform: scale(1); }
+
+.slide-info {
+    position: absolute;
+    left: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    text-align: left;
+    z-index: 15; /* Saatdan (z-index: 10) daha yuxarıda olsun */
+    max-width: 450px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.8); /* Yazının arxasına tünd kölgə */
+}
+
+/* 2-ci saatın mövqeyini bir az sağa çəkək ki, yazını örtməsin */
+.w2 { 
+    right: 10%; /* Sol yerinə sağa verdik */
+    bottom: 10%; 
+    transform: rotate(-10deg); 
+}
+
+.slide-info h2 { font-size: 5vw; font-family: 'Playfair Display'; line-height: 1; margin-bottom: 20px; }
+.slide-info span { color: var(--gold); }
+
+/* SLAYDERDEKİ UÇAN SAATLAR */
+.flying-watch {
+    position: absolute;
+    width: 400px;
+    z-index: 10;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.7));
+    transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.w1 { right: 15%; top: 20%; transform: rotate(10deg); }
+.w2 { left: 15%; bottom: 15%; transform: rotate(-15deg); }
+.w3 { width: 450px; transform: rotate(0deg); }
+
+.gallery-slide.active .flying-watch {
+    animation: watchFloat 4s ease-in-out infinite alternate;
+}
+
+/* SLAYDER DÜYMƏLƏRİ */
+.slider-nav {
+    position: absolute; bottom: 50px; right: 50px;
+    z-index: 20; display: flex; gap: 15px;
+}
+
+.slider-nav button {
+    padding: 15px 25px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+
+.slider-nav button:hover { background: var(--gold); border-color: var(--gold); }
+
+/* 8. PARALLAX SECTION */
+.parallax-bg { background: url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=1600') center/cover no-repeat fixed; }
+.overlay-title { 
+    font-size: 7vw; color: white; letter-spacing: 30px; 
+    font-family: 'Playfair Display'; background: rgba(0,0,0,0.2); 
+    width: 100%; padding: 40px; 
+}
+
+/* 9. FİNAL VƏ BUY BUTTON (EFFEKTLƏ) */
+.final { background: var(--grey); flex-direction: column; }
+
+.buy-btn {
+    margin-top: 40px;
+    padding: 25px 60px;
+    background: var(--black);
+    color: white;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden; 
+}
+
+.buy-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 20%; height: 200%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(30deg);
+    animation: shine 3s infinite;
+}
+
+.buy-btn:hover {
+    background: var(--gold);
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+}
+
+/* 10. ANİMASİYALAR */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+
+@keyframes shine {
+    0% { left: -60%; }
+    20% { left: 120%; }
+    100% { left: 120%; }
+}
+
+@keyframes watchFloat {
+    from { transform: translateY(0) rotate(inherit); }
+    to { transform: translateY(-20px) rotate(inherit); }
+}
+
+.scroll-indicator { 
+    position: absolute; bottom: 30px; 
+    font-size: 0.7rem; letter-spacing: 3px; 
+    opacity: 0.5; text-transform: uppercase;
+}
+
+footer {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Yazı ilə ikon arasındakı məsafə */
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+footer:hover {
+    opacity: 1; /* Sıçanla üstünə gələndə parlaqlığı artsın */
+}
+
+footer p {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.ig-link {
+    color: var(--black); /* Başlanğıcda qara olsun */
+    font-size: 1.8rem; /* İkonun böyüklüyü */
+    text-decoration: none;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ig-link:hover {
+    color: var(--gold); /* Üstünə gələndə qızılı olsun */
+    transform: scale(1.2) rotate(10deg); /* Bir az böyüsün və yana əyilsin */
+}
